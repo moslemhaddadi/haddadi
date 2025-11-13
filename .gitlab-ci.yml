@@ -1,0 +1,37 @@
+# Fichier de configuration GitLab CI/CD pour un projet statique simple
+
+# Définir les étapes du pipeline
+stages:
+  - test
+  - deploy
+
+# Job de Test (Simulation de l'exécution d'un linter ou d'un test simple)
+test_job:
+  stage: test
+  image: node:latest # Utiliser une image Node.js pour les outils frontend
+  script:
+    - echo "Démarrage de la phase de test..."
+    # Installer un linter simple pour le JavaScript (par exemple, eslint)
+    - npm install -g eslint
+    # Exécuter le linter sur le fichier script.js
+    - eslint script.js || echo "Avertissement: ESlint a trouvé des problèmes, mais nous continuons pour le test simple."
+    # Simuler un test unitaire simple
+    - node -e "if (require('./script.js').addition(2, 3) !== 5) { throw new Error('Test de la fonction addition échoué'); }"
+    - echo "Phase de test terminée avec succès."
+  allow_failure: true # Permettre l'échec pour le linter dans ce projet simple
+
+# Job de Déploiement (Exemple pour GitLab Pages)
+pages:
+  stage: deploy
+  script:
+    - echo "Démarrage de la phase de déploiement..."
+    # Copier les fichiers du projet dans le répertoire public/
+    - mkdir .public
+    - cp -r * .public
+    - mv .public public
+    - echo "Fichiers copiés dans le répertoire public/ pour GitLab Pages."
+  artifacts:
+    paths:
+      - public
+  only:
+    - main # Déployer uniquement sur la branche principale (main)

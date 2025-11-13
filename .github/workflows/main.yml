@@ -1,0 +1,35 @@
+# Fichier de configuration GitHub Actions pour un projet statique simple
+
+name: CI/CD Statique Simple
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Set up Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '20'
+
+    - name: Test (Simulation de linter)
+      run: |
+        echo "Démarrage de la phase de test..."
+        npm install -g eslint
+        eslint script.js || echo "Avertissement: ESlint a trouvé des problèmes, mais nous continuons pour le test simple."
+        echo "Phase de test terminée avec succès."
+      continue-on-error: true # Permettre l'échec pour le linter dans ce projet simple
+
+    - name: Deploy (Simulation de déploiement)
+      if: github.ref == 'refs/heads/main'
+      run: |
+        echo "Démarrage de la phase de déploiement..."
+        echo "Ce job simule un déploiement. Dans un vrai pipeline, vous utiliseriez des actions comme 'peaceiris/actions-gh-pages' ou 'aws-actions/configure-aws-credentials'."
+        echo "Fichiers prêts pour le déploiement."
